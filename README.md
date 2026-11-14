@@ -16,24 +16,26 @@ approved egress node needed for Telegram HTTPS polling.
 
 ## Network path for desktop agents
 
-The bot has no HTTP UI and no HTTP Service. `bot-erlang` is a TCP NodePort
-Service reachable at `192.168.50.222`:
+Desktop agents connect to the bot through the pfSense HAProxy TCP frontends at
+`192.168.0.1`:
 
 - TCP `30000`: EPMD lookup (`ERL_EPMD_PORT`)
 - TCP `30001`: Erlang distribution (`BOT_DIST_PORT`)
 
-The bot advertises `bot@192.168.50.222`. On each native `elo-agent` host, set
-these values in `~/.config/elo-agent/shared.env` (alongside its existing
-`AGENT_COOKIE`; do not place the cookie in Git):
+The bot advertises `bot@192.168.0.1`, so both EPMD lookup and the subsequent
+Erlang distribution connection use HAProxy. On each native `elo-agent` host,
+set these values in `~/.config/elo-agent/shared.env` alongside the existing
+`AGENT_COOKIE` (do not place the cookie in Git):
 
 ```sh
-BOT_NODE=bot@192.168.50.222
+BOT_NODE=bot@192.168.0.1
 ERL_EPMD_PORT=30000
 ```
 
-The agent's `AGENT_COOKIE` must match the bot's `BOT_COOKIE`. The desktop must
-be able to reach `192.168.50.222` on both TCP ports. This is Erlang node
-traffic, not a web endpoint; do not configure HAProxy for it.
+The agent AGENT_COOKIE must equal the BOT_COOKIE configured for the bot. HAProxy must
+forward raw TCP without TLS or HTTP checks. Kubernetes NodePorts `30000` and
+`30001` remain the HAProxy backend targets on `k3s-worker-02`; agents should use
+the HAProxy address above, not the worker NodePorts directly.
 
 ## Secrets
 
@@ -61,8 +63,9 @@ The StatefulSet creates a 1 GiB RWO PVC using the cluster's default
 `local-path` StorageClass. It stores only Erlang crash dumps at
 `/var/lib/bot/erl_crash.dump`; it is node-local forensic data, not application
 state. Retain the PVC across StatefulSet deletion. There is no native
-Prometheus endpoint or HTTP health endpoint. The liveness check invokes the
-release's `bot ping` command; there is no readiness probe or ServiceMonitor.
+Prometheus or HTTP health endpoint. The TCP liveness probe checks the Erlang
+distribution listener; it does not verify Telegram polling. There is no
+readiness probe or ServiceMonitor.
 
 The pod uses UID/GID 1000, `RuntimeDefault` seccomp, no added capabilities,
 `allowPrivilegeEscalation: false`, and no Kubernetes API token.

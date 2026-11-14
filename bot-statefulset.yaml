@@ -68,7 +68,7 @@ spec:
                   name: elo-bot-config
                   key: BOT_COOKIE
             - name: BOT_NODE_NAME
-              value: bot@192.168.50.222
+              value: bot@192.168.0.1
             - name: BOT_DIST_PORT
               value: "30001"
             - name: ERL_EPMD_PORT
@@ -79,8 +79,8 @@ spec:
             - name: data
               mountPath: /var/lib/bot
           livenessProbe:
-            exec:
-              command: ["/app/bin/bot", "ping"]
+            tcpSocket:
+              port: distribution
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
