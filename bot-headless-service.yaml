@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: bot
+  namespace: elo
+  labels:
+    app.kubernetes.io/name: bot
+    app.kubernetes.io/part-of: elo
+    app.kubernetes.io/component: ingest
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: bot
+    app.kubernetes.io/part-of: elo

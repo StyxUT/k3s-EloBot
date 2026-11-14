@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: bot-erlang
+  namespace: elo
+  labels:
+    app.kubernetes.io/name: bot
+    app.kubernetes.io/part-of: elo
+    app.kubernetes.io/component: ingest
+spec:
+  type: NodePort
+  externalTrafficPolicy: Local
+  selector:
+    app.kubernetes.io/name: bot
+    app.kubernetes.io/part-of: elo
+  ports:
+    - name: epmd
+      port: 30000
+      targetPort: epmd
+      nodePort: 30000
+      protocol: TCP
+    - name: distribution
+      port: 30001
+      targetPort: distribution
+      nodePort: 30001
+      protocol: TCP

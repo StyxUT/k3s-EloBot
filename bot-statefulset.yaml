@@ -1,0 +1,99 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: bot
+  namespace: elo
+  labels:
+    app.kubernetes.io/name: bot
+    app.kubernetes.io/part-of: elo
+    app.kubernetes.io/component: ingest
+spec:
+  serviceName: bot
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: bot
+      app.kubernetes.io/part-of: elo
+  updateStrategy:
+    type: RollingUpdate
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Retain
+    whenScaled: Retain
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: bot
+        app.kubernetes.io/part-of: elo
+        app.kubernetes.io/component: ingest
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 60
+      nodeSelector:
+        kubernetes.io/hostname: k3s-worker-02
+        egress.network/internet: "true"
+      imagePullSecrets:
+        - name: image-registry-credentials
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: bot
+          image: 192.168.50.222:32050/elo/bot@sha256:95f26891f25c2b5af97d66db3e386ee2dbfd8e6b21907d7719bceb4c0e364371
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: epmd
+              containerPort: 30000
+              protocol: TCP
+            - name: distribution
+              containerPort: 30001
+              protocol: TCP
+          env:
+            - name: TELEGRAM_BOT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: elo-bot-config
+                  key: TELEGRAM_BOT_TOKEN
+            - name: BOT_ALLOWED_USER_IDS
+              valueFrom:
+                secretKeyRef:
+                  name: elo-bot-config
+                  key: BOT_ALLOWED_USER_IDS
+            - name: BOT_COOKIE
+              valueFrom:
+                secretKeyRef:
+                  name: elo-bot-config
+                  key: BOT_COOKIE
+            - name: BOT_NODE_NAME
+              value: bot@192.168.50.222
+            - name: BOT_DIST_PORT
+              value: "30001"
+            - name: ERL_EPMD_PORT
+              value: "30000"
+            - name: ERL_CRASH_DUMP
+              value: /var/lib/bot/erl_crash.dump
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/bot
+          livenessProbe:
+            exec:
+              command: ["/app/bin/bot", "ping"]
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi

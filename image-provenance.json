@@ -1,0 +1,8 @@
+{
+  "source": "ghcr.io/ceaser/elo@sha256:95f26891f25c2b5af97d66db3e386ee2dbfd8e6b21907d7719bceb4c0e364371",
+  "sourceTag": "v0.1.2",
+  "sourceWorkflowRun": "https://github.com/ceaser/elo/actions/runs/43590723340",
+  "destination": "192.168.50.222:32050/elo/bot@sha256:95f26891f25c2b5af97d66db3e386ee2dbfd8e6b21907d7719bceb4c0e364371",
+  "promotionJob": "image-registry/promote-elo-bot-v0-1-2",
+  "platform": "linux/amd64"
+}
