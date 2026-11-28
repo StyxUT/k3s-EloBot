@@ -8,9 +8,9 @@ rollout that starts old and new pollers concurrently.
 
 ## Image
 
-The image was built by the upstream ELO release workflow for `v0.1.2` and
-promoted to the private cluster registry. `bot-statefulset.yaml` pins the
-internal multi-platform image digest. The source digest and build run are
+The image was built from upstream ELO tag `v0.19.1` with its Dockerfile for
+`linux/amd64` and pushed to the private cluster registry. `bot-statefulset.yaml`
+pins the internal image digest. The source commit and build command are
 recorded in `image-provenance.json`. The pod is pinned to `k3s-worker-02`, the
 approved egress node needed for Telegram HTTPS polling.
 
