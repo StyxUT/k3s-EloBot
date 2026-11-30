@@ -1,8 +1,9 @@
 {
   "source": "https://github.com/ceaser/elo.git",
-  "sourceTag": "v0.19.1",
-  "sourceCommit": "8d729643c7ffd22bb40ec82a0855423641531f71",
-  "build": "git archive v0.19.1 Dockerfile .dockerignore bot | docker build --label org.opencontainers.image.revision=8d729643c7ffd22bb40ec82a0855423641531f71 --label org.opencontainers.image.version=0.19.1 -t local/elo-bot:v0.19.1 -",
-  "destination": "192.168.50.222:32050/elo/bot@sha256:a499cbdc33c41d65011732fdf8daf30b523864b9ece3c92fd56ae194bf15f23b",
-  "platform": "linux/amd64"
+  "sourceTag": "v1.0.0",
+  "sourceCommit": "852b7aba2f6c44937be9c6b725a9748e8c0c45ab",
+  "build": "Published by the upstream GitHub release workflow from tag v1.0.0 (Dockerfile; linux/amd64)",
+  "destination": "192.168.50.222:32050/elo/bot@sha256:ada613f2b6c078a348f982297064da6e697b99db6bd0588e31bb4f775d14821c",
+  "platform": "linux/amd64",
+  "sourceImage": "ghcr.io/ceaser/elo@sha256:ada613f2b6c078a348f982297064da6e697b99db6bd0588e31bb4f775d14821c"
 }
