@@ -8,7 +8,7 @@ rollout that starts old and new pollers concurrently.
 
 ## Image
 
-The image is upstream ELO release `v1.1.2`, published as
+The image is upstream ELO release `v1.1.4`, published as
 `ghcr.io/ceaser/elo` and promoted to the private cluster registry for
 `linux/amd64`. `bot-statefulset.yaml` pins the internal image digest. The source
 commit, source image digest, and promotion destination are recorded in
