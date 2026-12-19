@@ -1,9 +1,9 @@
 {
   "source": "https://github.com/ceaser/elo.git",
-  "sourceTag": "v2.5.1",
-  "sourceCommit": "bc1c03815d58b2b244040267a89b2c91a23f7955",
-  "build": "Published 2026-12-14 by the upstream GitHub release workflow from tag v2.5.1 (root Dockerfile; linux/amd64)",
-  "destination": "192.168.50.222:32050/elo/bot@sha256:782eea9451946d9b721b82571e8afdb1bd1658946fa91dfeafae791bb5fd3496",
+  "sourceTag": "v2.5.2",
+  "sourceCommit": "23cf4b137a09e17bbdad82cc50a8d208a41c4adc",
+  "build": "Published 2026-12-19 by the upstream GitHub release workflow from tag v2.5.2 (root Dockerfile; linux/amd64)",
+  "destination": "192.168.50.222:32050/elo/bot@sha256:75d7469a89f37cb04681e24531d31cc31ed3d7ac7142a71427d95c576c2e75db",
   "platform": "linux/amd64",
-  "sourceImage": "ghcr.io/ceaser/elo@sha256:782eea9451946d9b721b82571e8afdb1bd1658946fa91dfeafae791bb5fd3496"
+  "sourceImage": "ghcr.io/ceaser/elo@sha256:75d7469a89f37cb04681e24531d31cc31ed3d7ac7142a71427d95c576c2e75db"
 }
