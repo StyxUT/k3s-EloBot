@@ -42,7 +42,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: bot
-          image: 192.168.50.222:32050/elo/bot@sha256:a7a0f216a7d340120e0c49fe6214583e97562cbd477ab9f7c6fc31e7d6b7dead
+          image: 192.168.50.222:32050/elo/bot@sha256:8dea47318806b78fd79f0e3e949c44b089bfb9556600970bb5673c0d49297894
           imagePullPolicy: IfNotPresent
           ports:
             - name: epmd
